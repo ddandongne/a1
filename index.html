@@ -1,50 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="분좋느좋 카페 — 바다가 보이는 3층 카페에서 사람들과 함께 쉬어가는 웹 3D 공간">
+  <meta name="theme-color" content="#2b2340">
+  <title>분좋느좋 카페</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E☕%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="stylesheets/cafe.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
 
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="description" content="A1 : ">
+  <!-- 입장 화면 -->
+  <div id="intro">
+    <div class="intro-card">
+      <div class="intro-badge">바다가 보이는 3층 카페</div>
+      <h1 class="intro-title">분좋느좋 카페</h1>
+      <p class="intro-sub">분위기 좋고 느낌 좋은 카페.<br>노을 지는 바닷가 테라스에서 사람들과 함께 쉬어가세요.</p>
+      <form id="intro-form" autocomplete="off">
+        <label class="intro-label" for="nickname">닉네임</label>
+        <input id="nickname" maxlength="10" placeholder="예) 바닐라라떼" />
+        <div class="intro-colors" id="intro-colors" aria-label="옷 색상 선택"></div>
+        <button type="submit" id="enter-btn">입장하기</button>
+      </form>
+      <p class="intro-help">조이스틱 · WASD 이동 &nbsp;|&nbsp; 드래그로 시점 회전 &nbsp;|&nbsp; 가까이 가서 <b>E</b> 상호작용</p>
+      <p class="intro-loading" id="intro-loading">카페 문 여는 중…</p>
+    </div>
+  </div>
 
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
-
-    <title>A1</title>
-  </head>
-
-  <body>
-
-    <!-- HEADER -->
-    <div id="header_wrap" class="outer">
-        <header class="inner">
-          <a id="forkme_banner" href="https://github.com/ddandongne/a1">View on GitHub</a>
-
-          <h1 id="project_title">A1</h1>
-          <h2 id="project_tagline"></h2>
-
-            <section id="downloads">
-              <a class="zip_download_link" href="https://github.com/ddandongne/a1/zipball/master">Download this project as a .zip file</a>
-              <a class="tar_download_link" href="https://github.com/ddandongne/a1/tarball/master">Download this project as a tar.gz file</a>
-            </section>
-        </header>
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-logo">☕</span>
+        <div>
+          <div class="hud-title">분좋느좋 카페</div>
+          <div class="hud-sub" id="hud-floor">야외 · 바닷가 산책로</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button class="hud-btn" id="btn-online" title="접속 중인 사람들">
+          <span class="dot"></span><span id="online-count">1</span><span class="lbl-long">명 접속 중</span><span class="lbl-short">명</span>
+        </button>
+        <button class="hud-btn icon" id="btn-time" title="분위기 전환 (노을 / 밤)">🌇</button>
+        <button class="hud-btn icon" id="btn-sound" title="파도 소리">🔈</button>
+      </div>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        <p>환영합니다.
-테스트입니다.</p>
-      </section>
+    <div id="online-panel" class="panel hidden">
+      <div class="panel-head">지금 카페에 있는 사람들</div>
+      <ul id="online-list"></ul>
     </div>
 
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        <p class="copyright">A1 maintained by <a href="https://github.com/ddandongne">ddandongne</a></p>
-        <p>Published with <a href="http://pages.github.com">GitHub Pages</a></p>
-      </footer>
+    <div id="floor-nav">
+      <button data-floor="2">3F 테라스</button>
+      <button data-floor="1">2F 라운지</button>
+      <button data-floor="0">1F 카페</button>
     </div>
 
-    
+    <div id="toast" class="hidden"></div>
+    <div id="hint" class="hidden"></div>
 
-  </body>
+    <div id="chat">
+      <div id="chat-log"></div>
+      <form id="chat-form" autocomplete="off">
+        <input id="chat-input" maxlength="60" placeholder="메시지를 입력하세요 (Enter)" />
+        <button type="submit">전송</button>
+      </form>
+    </div>
+
+    <div id="joystick" aria-label="이동 조이스틱">
+      <div id="joy-base">
+        <div class="joy-arrow up">▲</div><div class="joy-arrow down">▼</div>
+        <div class="joy-arrow left">◀</div><div class="joy-arrow right">▶</div>
+        <div id="joy-knob"></div>
+      </div>
+    </div>
+
+    <div id="actions">
+      <div class="emotes">
+        <button class="emote" data-emote="👋">👋</button>
+        <button class="emote" data-emote="❤️">❤️</button>
+        <button class="emote" data-emote="😊">😊</button>
+        <button class="emote" data-emote="🎉">🎉</button>
+      </div>
+      <button id="btn-action" class="hidden">E · 앉기</button>
+    </div>
+  </div>
+
+  <script type="module" src="javascripts/cafe.js"></script>
+</body>
 </html>
