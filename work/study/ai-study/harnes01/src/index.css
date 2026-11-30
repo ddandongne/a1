@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource-variable/noto-sans-kr";
+@import "@fontsource/gaegu/400.css";
+@import "@fontsource/gaegu/700.css";
+@import "@fontsource/nanum-pen-script/400.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.22 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.006 95);
+  --secondary-foreground: oklch(0.25 0 0);
+  --muted: oklch(0.955 0.006 95);
+  --muted-foreground: oklch(0.5 0.01 95);
+  --accent: oklch(0.94 0.01 95);
+  --accent-foreground: oklch(0.2 0 0);
+  --border: oklch(0.9 0.008 95);
+  --ring: oklch(0.7 0.01 95);
+  /* 삽화 톤: 형광펜 노랑 / 청록 / 주황 */
+  --hl: oklch(0.9 0.17 98);
+  --hl-soft: oklch(0.95 0.1 98);
+  --teal: oklch(0.72 0.12 190);
+  --teal-ink: oklch(0.45 0.09 195);
+  --orange: oklch(0.68 0.17 45);
+  --code-bg: oklch(0.975 0.004 95);
+  --sel: oklch(0.93 0.08 98);
+}
+
+.dark {
+  --background: oklch(0.17 0.005 260);
+  --foreground: oklch(0.94 0.005 95);
+  --card: oklch(0.21 0.006 260);
+  --card-foreground: oklch(0.94 0.005 95);
+  --primary: oklch(0.93 0.005 95);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.26 0.006 260);
+  --secondary-foreground: oklch(0.94 0.005 95);
+  --muted: oklch(0.25 0.006 260);
+  --muted-foreground: oklch(0.7 0.01 260);
+  --accent: oklch(0.28 0.008 260);
+  --accent-foreground: oklch(0.94 0.005 95);
+  --border: oklch(0.3 0.008 260);
+  --ring: oklch(0.5 0.01 260);
+  --hl: oklch(0.85 0.15 98);
+  --hl-soft: oklch(0.4 0.07 98);
+  --teal: oklch(0.75 0.11 190);
+  --teal-ink: oklch(0.8 0.1 190);
+  --orange: oklch(0.75 0.15 50);
+  --code-bg: oklch(0.19 0.006 260);
+  --sel: oklch(0.36 0.06 98);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-hl: var(--hl);
+  --color-hl-soft: var(--hl-soft);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-orange: var(--orange);
+  --color-code: var(--code-bg);
+  --color-sel: var(--sel);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --font-sans: "Noto Sans KR Variable", system-ui, sans-serif;
+  --font-hand: "Gaegu", "Nanum Pen Script", cursive;
+  --font-pen: "Nanum Pen Script", "Gaegu", cursive;
+  --font-mono: "JetBrains Mono", "Noto Sans KR Variable", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* 형광펜 밑줄 */
+.marker {
+  background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+  padding: 0 0.1em;
+}
+.dark .marker {
+  background: linear-gradient(transparent 60%, color-mix(in oklch, var(--hl) 45%, transparent) 60%);
+}
