@@ -21,5 +21,7 @@ npm run dev
 | `src/data/tree.ts` | 우측 트리 데이터 (설계 문서 계층 그대로) |
 | `src/data/files.ts` | 파일별 예시 내용 (동작 코드가 아니라 역할 개요) |
 | `src/data/steps.tsx` | 단계별 설명 |
-| `src/illustrations/` | 손그림 스타일 SVG 삽화 (`kit.tsx` 부품, `index.tsx` 장면) |
+| `public/illustrations/` | Codex(이미지 생성)로 만든 삽화 17장 |
+| `illustration-src/` | Codex 프롬프트(`prompts.md`)와 스타일 참고 이미지 |
+| `src/illustrations/` | 삽화 표시(`Pic.tsx`), 이미지가 없을 때 쓰는 SVG 대체본 |
 | `src/components/ui/` | shadcn/ui 컴포넌트 |

@@ -1,24 +1,6 @@
 import type { ReactNode } from "react"
 import { Callout, F, Flow, H, M, Mono, Ol, Pp, Table, Ul } from "@/components/prose"
-import {
-  IlBlocked,
-  IlContext,
-  IlEvals,
-  IlGate,
-  IlInnerLoop,
-  IlMap,
-  IlOutputs,
-  IlPlanner,
-  IlRetry,
-  IlReviewer,
-  IlRunLoop,
-  IlStopGate,
-  IlTaskLoop,
-  IlTddPair,
-  IlThreeLoops,
-  IlTrigger,
-  IlTwoFolders,
-} from "@/illustrations"
+import { Pic } from "@/illustrations/Pic"
 
 export interface Step {
   id: string
@@ -45,7 +27,7 @@ export const STEPS: Step[] = [
           생길 때까지 하네스가 <M>어떤 순서로, 왜 그렇게</M> 움직이는지 따라갑니다. 앱 스택은 shadcn/ui, react-hook-form, zod,
           zustand 입니다. 실제 코드는 쓰지 않고 흐름만 봅니다.
         </Pp>
-        <IlMap />
+        <Pic id="map" />
         <H>등장인물 네 부류</H>
         <Table
           head={["누구", "정체", "대표 파일"]}
@@ -67,7 +49,7 @@ export const STEPS: Step[] = [
           우측 트리를 보면 루프 관련 파일([L])이 <code>.claude/</code> 와 <code>harness/</code> 양쪽에 있습니다. 둘은 겹치는 게 아니라 역할이
           다릅니다.
         </Pp>
-        <IlTwoFolders />
+        <Pic id="two-folders" />
         <Ul>
           <li>
             <code>.claude/</code> 는 <b>Claude Code 와의 연결부</b>입니다. 루프를 언제 시작하고(<F p=".claude/commands/feature.md" />),
@@ -101,7 +83,7 @@ export const STEPS: Step[] = [
         <Pp>
           모든 것은 사람이 터미널에 <code>/feature list-page</code> 를 입력하는 데서 시작합니다.
         </Pp>
-        <IlTrigger />
+        <Pic id="trigger" />
         <H>일어나는 일</H>
         <Flow
           items={[
@@ -177,7 +159,7 @@ export const STEPS: Step[] = [
         <Pp>
           메인 에이전트는 저장소를 통째로 읽지 않습니다. <F p="harness/context/context-pack.md" /> 에 적힌 <M>최소 목록</M>만 읽습니다.
         </Pp>
-        <IlContext />
+        <Pic id="context" />
         <H>읽는 파일과 이유</H>
         <Table
           head={["파일", "왜 읽나"]}
@@ -240,7 +222,7 @@ export const STEPS: Step[] = [
           메인 에이전트가 첫 번째 서브에이전트 <F p=".claude/agents/planner.md" /> 를 부릅니다. planner 는 스펙과 수용 기준을 읽고 작업
           목록을 <F p="harness/state/progress.md" /> 에 씁니다.
         </Pp>
-        <IlPlanner />
+        <Pic id="planner" />
         <H>planner 가 만든 작업</H>
         <Table
           head={["ID", "층", "작업", "결과 파일"]}
@@ -297,7 +279,7 @@ export const STEPS: Step[] = [
           메인 에이전트가 <F p="harness/state/progress.md" /> 에서 T3(검색 + 필터)을 <code>[doing]</code> 으로 바꾸고 작업 루프에 들어갑니다.
           이 루프가 하네스의 심장입니다. 아래 다섯 단계(3-1 ~ 3-5)가 한 바퀴입니다.
         </Pp>
-        <IlTaskLoop />
+        <Pic id="task-loop" />
         <Table
           head={["단계", "누가", "핵심", "관련 파일"]}
           rows={[
@@ -330,7 +312,7 @@ export const STEPS: Step[] = [
           <F p=".claude/agents/tester.md" /> 가 <F p="docs/acceptance/list.feature" /> 의 "검색", "필터와 검색 동시 적용" 시나리오를 단위
           테스트로 옮겨 <F p="tests/unit/filterTodos.test.ts" /> 를 만듭니다.
         </Pp>
-        <IlTddPair />
+        <Pic id="tdd" />
         <H>만들어지는 테스트</H>
         <Ul>
           <li>검색어 "우유" → 제목에 "우유" 가 들어간 것만</li>
@@ -376,7 +358,7 @@ export const STEPS: Step[] = [
           <F p=".claude/agents/implementer.md" /> 가 <F p="src/domain/filterTodos.ts" /> 를 작성합니다. 여기서 첫 번째 루프, 가장 빠른{" "}
           <M>안쪽 루프</M>가 돌아갑니다.
         </Pp>
-        <IlInnerLoop />
+        <Pic id="inner-loop" />
         <H>저장 한 번에 일어나는 일</H>
         <Flow
           items={[
@@ -437,7 +419,7 @@ export const STEPS: Step[] = [
           implementer 가 "구현했습니다" 라고 보고하면, 메인 에이전트는 그 말을 믿지 않고 <F p="harness/verify/gate.sh" /> 를 실행합니다.
           이것이 루프의 <M>관찰</M> 단계입니다.
         </Pp>
-        <IlGate />
+        <Pic id="gate" />
         <Mono>{`typecheck  ✓
 lint       ✓
 unit       ✗  filterTodos.test.ts › "대소문자 무시" 실패
@@ -541,7 +523,7 @@ FAIL unit`}</Mono>
         <Pp>
           게이트를 통과했다고 끝이 아닙니다. 메인 에이전트는 <F p=".claude/agents/reviewer.md" /> 를 부릅니다.
         </Pp>
-        <IlReviewer />
+        <Pic id="reviewer" />
         <H>reviewer 가 보는 것</H>
         <Ul>
           <li>스펙에 없는 기능이 들어갔나 (예: 아무도 요청 안 한 정렬 기능)</li>
@@ -582,7 +564,7 @@ FAIL unit`}</Mono>
           3페이지를 보다가 검색어를 입력합니다. 결과는 5개뿐인데 화면은 3페이지에 머물러 아무것도 안 보입니다. e2e "검색하면 1페이지로
           리셋" 이 실패합니다.
         </Callout>
-        <IlRetry />
+        <Pic id="retry" />
         <Table
           head={["회차", "시도", "결과", "원인키"]}
           rows={[
@@ -636,7 +618,7 @@ FAIL unit`}</Mono>
           </Ul>
         </Callout>
         <H>전환해도 안 되면: blocked</H>
-        <IlBlocked />
+        <Pic id="blocked" />
         <Pp>
           접근을 바꿨는데도 한도(8회)에 닿으면, 작업을 <code>[blocked]</code> 로 표시하고 지금까지의 시도 요약, 가설, 막힌 지점을{" "}
           <F p="harness/state/progress.md" /> 에 적은 뒤 사람을 부릅니다. 무한히 도는 대신, 사람이 바로 판단할 수 있는 정보를 남기고 멈추는
@@ -657,7 +639,7 @@ FAIL unit`}</Mono>
           모든 작업이 <code>[done]</code> 이 되면 메인 에이전트는 "리스트 페이지 완료했습니다" 하고 턴을 끝내려 합니다. 바로 이 순간{" "}
           <F p=".claude/hooks/stop-gate.sh" /> 가 실행됩니다.
         </Pp>
-        <IlStopGate />
+        <Pic id="stop-gate" />
         <Flow
           items={[
             { who: "Stop hook", what: <><F p="harness/state/progress.md" /> 에 todo/doing 이 남았나 → 없음</> },
@@ -706,7 +688,7 @@ FAIL unit`}</Mono>
     file: "src/domain/filterTodos.ts",
     body: () => (
       <>
-        <IlOutputs />
+        <Pic id="outputs" />
         <H>만들어진 것</H>
         <Table
           head={["종류", "파일"]}
@@ -763,7 +745,7 @@ FAIL unit`}</Mono>
           지금까지는 사람이 <code>/feature</code> 를 입력하고 한 세션 안에서 진행했습니다. 사람이 지켜보지 않을 때(밤샘 작업, CI, 대량
           작업)는 <F p="harness/loop/run-loop.sh" /> 가 메인 에이전트의 역할을 바깥에서 대신합니다.
         </Pp>
-        <IlRunLoop />
+        <Pic id="run-loop" />
         <Mono>{`반복:
   progress.md 에서 다음 [todo] 하나 선택
   → claude -p "이 작업 하나만 처리해"   (매번 새 프로세스 = 새 컨텍스트)
@@ -810,7 +792,7 @@ FAIL unit`}</Mono>
         <Pp>
           리스트 페이지를 몇 번 만들어 보면 하네스 자체의 약점이 보입니다. 이번에는 코드가 아니라 <M>하네스를 고치는 루프</M>입니다.
         </Pp>
-        <IlEvals />
+        <Pic id="evals" />
         <Flow
           items={[
             {
@@ -855,7 +837,7 @@ FAIL unit`}</Mono>
     file: "harness/loop/stop-conditions.md",
     body: () => (
       <>
-        <IlThreeLoops />
+        <Pic id="three-loops" />
         <Table
           head={["루프", "주기", "도는 것", "핵심 파일"]}
           rows={[
